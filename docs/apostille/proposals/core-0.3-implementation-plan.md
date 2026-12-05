@@ -181,7 +181,7 @@ Inventory first, change second:
 1. **Raising the Go version ripples.** Raising `go` to 1.27.0 in the root module
    requires `go 1.27.0` or later in `cmd/apostille` and `apostille/zkbudget`, and
    a tidy in all three. CI images and `.github/workflows/ci.yml` must use Go
-   1.27.2. Run every Go command with `GOWORK=off` and a 1.27 toolchain.
+   1.27.4. Run every Go command with `GOWORK=off` and a 1.27 toolchain.
 2. **`mldsa.PrivateKey.Sign` ignores its `io.Reader` argument** and is always
    hedged. Passing a deterministic reader does not make vectors reproducible;
    use `SignDeterministic` for the known-answer bundle.
