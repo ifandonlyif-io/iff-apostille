@@ -1,0 +1,66 @@
+# EXAMPLE workflow: verify a file and its Apostille bundle before using it.
+# Copy it to .github/workflows/ in the consuming repository. Not part of this
+# repository's CI.
+#
+# Recommended: pin every `uses:` line to a full commit SHA (with the tag in a
+# trailing comment) instead of a moving tag. The two SHAs below are the ones this
+# repository's own CI uses; check them again before you rely on them.
+#
+# The pins come from repository variables that you set from an independent
+# source, never from the bundle you are about to verify:
+#   variables APOSTILLE_ISSUER_URI, APOSTILLE_ISSUER_KEY_ID
+#   files     .apostille/verify.sh
+name: Verify with Apostille before use
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_url:
+        description: https URL of the file to verify
+        required: true
+      bundle_url:
+        description: https URL of the matching .apostille.json bundle
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  APOSTILLE_CLI_VERSION: v0.4.0-alpha.1
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+
+      - name: Install the pinned Apostille CLI
+        run: |
+          go install "github.com/ifandonlyif-io/iff-apostille/cmd/apostille@${APOSTILLE_CLI_VERSION}"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Download file and bundle
+        env:
+          ARTIFACT_URL: ${{ inputs.artifact_url }}
+          BUNDLE_URL: ${{ inputs.bundle_url }}
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/incoming"
+          # Quiet on purpose: the URLs may carry tokens or query strings.
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL -o "$RUNNER_TEMP/incoming/artifact" "$ARTIFACT_URL"
+          curl --proto '=https' --proto-redir '=https' --tlsv1.2 -fsSL -o "$RUNNER_TEMP/incoming/bundle.json" "$BUNDLE_URL"
+
+      - name: Verify offline against the pinned issuer
+        env:
+          ISSUER_URI: ${{ vars.APOSTILLE_ISSUER_URI }}
+          ISSUER_KEY_ID: ${{ vars.APOSTILLE_ISSUER_KEY_ID }}
+        run: |
+          sh .apostille/verify.sh \
+            "$RUNNER_TEMP/incoming/artifact" \
+            "$RUNNER_TEMP/incoming/bundle.json" \
+            "$ISSUER_URI" "$ISSUER_KEY_ID"

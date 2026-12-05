@@ -1,0 +1,78 @@
+# EXAMPLE workflow: sign release files with Apostille (Core 0.3, ML-DSA-65).
+# Copy it to .github/workflows/ in your own repository and adapt the build step.
+# It is not part of this repository's CI.
+#
+# Recommended: pin every `uses:` line to a full commit SHA (with the tag in a
+# trailing comment) instead of a moving tag. The two SHAs below are the ones this
+# repository's own CI uses; check them again before you rely on them.
+#
+# Repository setup (see examples/ci/README.md):
+#   secrets   APOSTILLE_AGENT_KEY, APOSTILLE_ISSUER_KEY   (private key file JSON)
+#   variables APOSTILLE_ISSUER_URI                         (exact issuer URI)
+#   files     .apostille/registration.json, .apostille/sign.sh
+#
+# The administrator key never enters this workflow.
+name: Sign release with Apostille
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  APOSTILLE_CLI_VERSION: v0.4.0-alpha.1
+
+jobs:
+  sign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6
+        with:
+          go-version: '1.27.x'
+          cache: false
+
+      - name: Install the pinned Apostille CLI
+        run: |
+          go install "github.com/ifandonlyif-io/iff-apostille/cmd/apostille@${APOSTILLE_CLI_VERSION}"
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+
+      - name: Build release files
+        run: |
+          # Replace with your build. Everything in dist/ gets signed.
+          mkdir -p dist
+          printf 'example release payload\n' > dist/example.txt
+
+      - name: Sign with Apostille
+        env:
+          AGENT_KEY_JSON: ${{ secrets.APOSTILLE_AGENT_KEY }}
+          ISSUER_KEY_JSON: ${{ secrets.APOSTILLE_ISSUER_KEY }}
+          ISSUER_URI: ${{ vars.APOSTILLE_ISSUER_URI }}
+          REGISTRATION_FILE: .apostille/registration.json
+        run: |
+          set -eu
+          umask 077
+          keydir="$RUNNER_TEMP/apostille-keys"
+          mkdir -m 0700 "$keydir"
+          trap 'rm -rf "$keydir"' EXIT
+          printf '%s' "$AGENT_KEY_JSON" > "$keydir/agent.json"
+          printf '%s' "$ISSUER_KEY_JSON" > "$keydir/issuer.json"
+          AGENT_KEY_FILE="$keydir/agent.json" \
+          ISSUER_KEY_FILE="$keydir/issuer.json" \
+          ISSUER_URI="$ISSUER_URI" \
+          REGISTRATION_FILE="$REGISTRATION_FILE" \
+            sh .apostille/sign.sh dist/*
+
+      - name: Remove key files
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/apostille-keys"
+
+      - name: Upload files and bundles
+        uses: actions/upload-artifact@v4 # pin to a commit SHA, see the header
+        with:
+          name: signed-release
+          path: dist/

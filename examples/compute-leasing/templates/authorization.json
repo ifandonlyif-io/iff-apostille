@@ -1,0 +1,8 @@
+{
+  "document_type": "access-authorization",
+  "job_id": "job-0001",
+  "manifest_sha256": "REPLACE_WITH_MANIFEST_SHA256",
+  "quota_accelerator_hours": 128,
+  "valid_from": "2026-03-01T00:00:00Z",
+  "valid_until": "2026-03-31T23:59:59Z"
+}

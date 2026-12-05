@@ -1,0 +1,9 @@
+{
+  "document_type": "job-record",
+  "job_id": "job-0001",
+  "manifest_sha256": "REPLACE_WITH_MANIFEST_SHA256",
+  "authorization_sha256": "REPLACE_WITH_AUTHORIZATION_SHA256",
+  "output_sha256": "REPLACE_WITH_OUTPUT_SHA256",
+  "claimed_started_at": "2026-03-02T09:00:00Z",
+  "claimed_finished_at": "2026-03-02T17:30:00Z"
+}

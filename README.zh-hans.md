@@ -4,7 +4,27 @@
 
 [网站](https://ifandonlyif.io/zh-hans/apostille) · [下载与安装](https://ifandonlyif.io/zh-hans/apostille/downloads) · [Alpha 发布](https://github.com/ifandonlyif-io/iff-apostille/releases/tag/v0.4.0-alpha.1)
 
-为 agent 产物提供可携带、不绑定特定 issuer 的签名。Agent 签署文件 manifest，管理员授权其密钥，issuer 记录已执行的检查。接收者可在本地验证 bundle，无需 IFF 账号或互联网连接。你可以使用 SDK，也可以依照公开规范与兼容性向量自行实现。
+为文件与 agent 产物提供后量子的来源签名：可携带、不绑定特定 issuer，可离线验证。Agent 签署文件 manifest，管理员授权其密钥，issuer 记录已执行的检查。接收者可在本地验证 bundle，无需 IFF 账号或互联网连接。你可以使用 SDK，也可以依照公开规范与兼容性向量自行实现。
+
+## 一分钟试用
+
+```sh
+go install github.com/ifandonlyif-io/iff-apostille/cmd/apostille@v0.4.0-alpha.1
+git clone https://github.com/ifandonlyif-io/iff-apostille
+cd iff-apostille
+sh examples/quickstart/run.sh
+```
+
+该脚本会在临时目录中创建一次性密钥，用 ML-DSA-65（Core 0.3）为示例文件签名并离线验证，再演示被改动的文件副本会遭到拒绝（退出码 4）。需要 Go 1.27 与 git；安装之后不会发出任何网络请求。
+
+## 选择你的路径
+
+- **评估后量子签名：** [docs/apostille/EVALUATING.md](docs/apostille/EVALUATING.md)（英文）
+- **在 CI 中签署发布文件：** [examples/ci/](examples/ci/README.md)（英文）
+- **受监管的算力租赁证据：** [examples/compute-leasing/](examples/compute-leasing/README.md)（英文）
+- **验证收到的 bundle：** 见[按用途选择工具](#按用途选择工具)。
+
+## 发布状态
 
 **目前为 Alpha。** Core protocol `0.1`、Go 模块版本 `v0.4.0-alpha.1` 与 SDK 软件包版本 `0.1.0-alpha.1` 属于不同的版本命名空间。Go root 模块（`apostille`、`apostille/client`、`util`）已发布 `v0.4.0-alpha.1`；CLI 与 ZK 模块的标签分别为 `cmd/apostille/v0.4.0-alpha.1`、`apostille/zkbudget/v0.4.0-alpha.1`。使用这些模块需要 Go 1.27。尚未发布 npm 软件包或预编译 CLI 可执行文件。Core 0.2 与 Core 0.3 已在 `v0.4.0-alpha.1` 中发布，该版本包含 Core 0.1、0.2 与 0.3；详见[路线图](#roadmap)。
 

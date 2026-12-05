@@ -4,7 +4,27 @@
 
 [Web サイト](https://ifandonlyif.io/ja/apostille) · [ダウンロード・インストール](https://ifandonlyif.io/ja/apostille/downloads) · [Alpha リリース](https://github.com/ifandonlyif-io/iff-apostille/releases/tag/v0.4.0-alpha.1)
 
-Agent が生成したファイルに、持ち運べる issuer 非依存の署名を付けます。Agent がファイルの manifest に署名し、管理者がその鍵に権限を委任し、issuer が実施した確認を記録します。受信者は IFF アカウントやインターネット接続なしで bundle をローカル検証できます。SDK を利用するほか、公開仕様と適合性テストベクトルに基づく独自実装も可能です。
+ファイルと agent の生成物に、耐量子の origin 署名を付けます。持ち運べて issuer に依存せず、オフラインで検証できます。Agent がファイルの manifest に署名し、管理者がその鍵に権限を委任し、issuer が実施した確認を記録します。受信者は IFF アカウントやインターネット接続なしで bundle をローカル検証できます。SDK を利用するほか、公開仕様と適合性テストベクトルに基づく独自実装も可能です。
+
+## 1 分で試す
+
+```sh
+go install github.com/ifandonlyif-io/iff-apostille/cmd/apostille@v0.4.0-alpha.1
+git clone https://github.com/ifandonlyif-io/iff-apostille
+cd iff-apostille
+sh examples/quickstart/run.sh
+```
+
+このスクリプトは、一時ディレクトリに使い捨ての鍵を作成し、サンプルファイルを ML-DSA-65（Core 0.3）で署名してオフライン検証し、ファイルを変更したコピーが拒否されること（終了コード 4）を示します。Go 1.27 と git が必要で、インストール後はネットワークに接続しません。
+
+## 目的別ガイド
+
+- **耐量子署名の評価：** [docs/apostille/EVALUATING.md](docs/apostille/EVALUATING.md)（英語）
+- **CI でのリリース署名：** [examples/ci/](examples/ci/README.md)（英語）
+- **規制対象の計算資源リースの証跡：** [examples/compute-leasing/](examples/compute-leasing/README.md)（英語）
+- **受け取った bundle の検証：** [用途別の入口](#用途別の入口)を参照してください。
+
+## リリースの状況
 
 **Alpha 版です。** Core protocol `0.1`、Go module のリリース `v0.4.0-alpha.1`、SDK package の `0.1.0-alpha.1` は別のバージョン体系です。Go root module（`apostille`、`apostille/client`、`util`）は `v0.4.0-alpha.1` として公開済みです。CLI と ZK module のタグは、それぞれ `cmd/apostille/v0.4.0-alpha.1` と `apostille/zkbudget/v0.4.0-alpha.1` です。module を利用するには Go 1.27 が必要です。npm package とビルド済み CLI binary は未公開です。Core 0.2 と Core 0.3 は `v0.4.0-alpha.1` で公開済みで、このリリースには Core 0.1、0.2、0.3 が含まれます。[ロードマップ](#roadmap)を参照してください。
 

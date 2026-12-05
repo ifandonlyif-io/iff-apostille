@@ -3,6 +3,7 @@
 Start with the [source repository overview](../../README.md).
 
 - [Core 0.1 specification](spec/core-0.1.md), [schema](../../web/apostille-0.1.schema.json), [synthetic vectors](../../testdata/apostille/core-0.1.json), [accept/reject cases](../../testdata/apostille/core-0.1-cases.json)
+- [Evaluating Apostille for post-quantum signatures](EVALUATING.md); runnable examples in [examples/](../../examples/): [quickstart](../../examples/quickstart/README.md), [CI](../../examples/ci/README.md), [compute leasing](../../examples/compute-leasing/README.md)
 - [SDK integration](SDK.md), [CLI](CLI.md), [hosted API contract](API.md)
 - [Hosted issuer key pins and deployment verification](HOSTED_KEYS.md)
 - ERC-8004 detached profile: [0.1](spec/erc8004-binding-0.1.md) (Core 0.1, Ed25519) and [0.3](spec/erc8004-binding-0.3.md) (Core 0.3, ML-DSA-65; [vector](../../testdata/apostille/erc8004-binding-0.3.json)); [experimental ZK guide](ZK.md)
