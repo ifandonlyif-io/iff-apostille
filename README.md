@@ -65,7 +65,7 @@ pinned public Go release.
 
 ## Try the source
 
-Prerequisites: Go toolchain `go1.27.2` (module language minima are in `go.mod`),
+Prerequisites: Go toolchain `go1.27.4` (module language minima are in `go.mod`),
 Node.js 22+, npm, Python 3 and make. The initial build downloads public
 dependencies; signing and offline verification do not need the network.
 

@@ -2,7 +2,7 @@ module github.com/ifandonlyif-io/iff-apostille/apostille/zkbudget
 
 go 1.27.0
 
-toolchain go1.27.2
+toolchain go1.27.4
 
 require (
 	github.com/consensys/gnark v0.16.3

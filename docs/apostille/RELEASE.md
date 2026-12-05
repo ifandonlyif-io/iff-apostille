@@ -147,11 +147,12 @@ add `replace github.com/ifandonlyif-io/iff-apostille => ../..` (and the ZK
 module's counterpart) locally and never commit it; CI's tidy check rejects a
 committed replace by way of the changed `go.mod`.
 
-A root version that contains Core 0.3 moves the module to `go 1.27.0` (toolchain
-`go1.27.2`), because it uses the standard library `crypto/mldsa`. Module
-consumers need Go 1.27 once they pin such a root version, to verify or sign any
-Core version, and the release note must say so. The nested modules and the hosted
-service keep working on their current pins until they bump the root version.
+A root version that contains Core 0.3 moves the module to `go 1.27.0` (the source
+tree pins toolchain `go1.27.4`), because it uses the standard library
+`crypto/mldsa`. Module consumers need Go 1.27 once they pin such a root version,
+to verify or sign any Core version, and the release note must say so. The nested
+modules and the hosted service keep working on their current pins until they bump
+the root version.
 
 Release order for the next version: tag the root after CI passes; in the ZK
 module pin the new root version, tidy, test against the downloaded root, commit
