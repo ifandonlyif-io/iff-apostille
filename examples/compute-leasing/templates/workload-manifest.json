@@ -1,0 +1,8 @@
+{
+  "document_type": "workload-manifest",
+  "job_id": "job-0001",
+  "container_image": "registry.example/team/trainer@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "command": ["python", "train.py", "--config", "config.yaml"],
+  "dataset_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "requested_accelerator_hours": 128
+}

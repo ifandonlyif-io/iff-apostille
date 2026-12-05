@@ -4,7 +4,27 @@
 
 [網站](https://ifandonlyif.io/zh-hant/apostille) · [下載與安裝](https://ifandonlyif.io/zh-hant/apostille/downloads) · [Alpha 發佈](https://github.com/ifandonlyif-io/iff-apostille/releases/tag/v0.4.0-alpha.1)
 
-為 agent 產物提供可攜、與 issuer 無關的簽章。Agent 簽署檔案 manifest，管理員授權其金鑰，issuer 記錄已執行的檢查。收件者可在本機查驗 bundle，不需要 IFF 帳號或網際網路連線。你可以使用 SDK，也可以依公開規格與相容性向量自行實作。
+為檔案與 agent 產物提供後量子的來源簽章：可攜、與 issuer 無關，可離線查驗。Agent 簽署檔案 manifest，管理員授權其金鑰，issuer 記錄已執行的檢查。收件者可在本機查驗 bundle，不需要 IFF 帳號或網際網路連線。你可以使用 SDK，也可以依公開規格與相容性向量自行實作。
+
+## 一分鐘試用
+
+```sh
+go install github.com/ifandonlyif-io/iff-apostille/cmd/apostille@v0.4.0-alpha.1
+git clone https://github.com/ifandonlyif-io/iff-apostille
+cd iff-apostille
+sh examples/quickstart/run.sh
+```
+
+此腳本會在暫存目錄建立用完即棄的金鑰，以 ML-DSA-65（Core 0.3）簽署範例檔案並離線查驗，再示範被更動的檔案副本會遭到拒絕（結束碼 4）。需要 Go 1.27 與 git；安裝後不會發出任何網路請求。
+
+## 選擇你的路徑
+
+- **評估後量子簽章：** [docs/apostille/EVALUATING.md](docs/apostille/EVALUATING.md)（英文）
+- **在 CI 中簽署發佈檔案：** [examples/ci/](examples/ci/README.md)（英文）
+- **受監管的算力租賃證據：** [examples/compute-leasing/](examples/compute-leasing/README.md)（英文）
+- **查驗收到的 bundle：** 見[誰該使用哪一種工具](#誰該使用哪一種工具)。
+
+## 發佈狀態
 
 **目前為 Alpha。** Core protocol `0.1`、Go 模組版本 `v0.4.0-alpha.1` 與 SDK 套件版本 `0.1.0-alpha.1` 是不同的版本命名空間。Go root 模組（`apostille`、`apostille/client`、`util`）已發佈 `v0.4.0-alpha.1`；CLI 與 ZK 模組的標籤分別為 `cmd/apostille/v0.4.0-alpha.1`、`apostille/zkbudget/v0.4.0-alpha.1`。使用這些模組需要 Go 1.27。尚未發佈 npm 套件或預編譯 CLI 執行檔。Core 0.2 與 Core 0.3 已在 `v0.4.0-alpha.1` 中發佈，該版本包含 Core 0.1、0.2 與 0.3；詳見[路線圖](#roadmap)。
 

@@ -4,11 +4,37 @@
 
 [Website](https://ifandonlyif.io/apostille) · [Downloads and installation](https://ifandonlyif.io/apostille/downloads) · [Alpha release](https://github.com/ifandonlyif-io/iff-apostille/releases/tag/v0.4.0-alpha.1)
 
-Portable, issuer-neutral signatures for agent artifacts. An agent signs a file
-manifest, an administrator delegates its key, and an issuer records the checks
-it performed. A recipient can verify the resulting bundle locally, without an
-IFF account or an Internet connection. You can use the SDK or implement the
-published specification and conformance vectors yourself.
+Post-quantum origin signatures for files and agent artifacts: portable,
+issuer-neutral, verifiable offline. An agent signs a file manifest, an
+administrator delegates its key, and an issuer records the checks it performed.
+A recipient can verify the resulting bundle locally, without an IFF account or an
+Internet connection. You can use the SDK or implement the published specification
+and conformance vectors yourself.
+
+## Try it in a minute
+
+```sh
+go install github.com/ifandonlyif-io/iff-apostille/cmd/apostille@v0.4.0-alpha.1
+git clone https://github.com/ifandonlyif-io/iff-apostille
+cd iff-apostille
+sh examples/quickstart/run.sh
+```
+
+The script creates throwaway keys in a temporary directory, signs a sample file
+with ML-DSA-65 (Core 0.3), verifies it offline, then shows that a changed copy
+of the file is rejected (exit code 4). It needs Go 1.27 and git; once
+installed it makes no network request.
+
+## Pick your path
+
+- **Evaluating post-quantum signatures:**
+  [docs/apostille/EVALUATING.md](docs/apostille/EVALUATING.md).
+- **Signing releases in CI:** [examples/ci/](examples/ci/README.md).
+- **Regulated compute leasing evidence:**
+  [examples/compute-leasing/](examples/compute-leasing/README.md).
+- **Verifying a bundle you received:** see [Who uses what](#who-uses-what).
+
+## Release status
 
 **Alpha.** Core protocol `0.1`, the Go module release `v0.4.0-alpha.1` and the
 SDK package `0.1.0-alpha.1` are different version namespaces. The Go root module
